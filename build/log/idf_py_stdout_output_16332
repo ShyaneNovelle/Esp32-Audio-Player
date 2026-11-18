@@ -1,0 +1,953 @@
+Command: ninja flash
+[1/11] C:\Windows\system32\cmd.exe /C "cd /D C:\Users\USER\Documents\audio_player\build\esp-idf\main && C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe C:/Espressif/frameworks/esp-idf-v5.5.6/components/spiffs/spiffsgen.py 0x1f0000 C:/Users/USER/Documents/audio_player/spiffs C:/Users/USER/Documents/audio_player/build/storage.bin --page-size=256 --obj-name-len=32 --meta-len=4 --use-magic --use-magic-len"
+[2/11] Performing build step for 'bootloader'
+[1/1] C:\Windows\system32\cmd.exe /C "cd /D C:\Users\USER\Documents\audio_player\build\bootloader\esp-idf\esptool_py && C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe C:/Espressif/frameworks/esp-idf-v5.5.6/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x1000 C:/Users/USER/Documents/audio_player/build/bootloader/bootloader.bin"
+Bootloader binary size 0x6590 bytes. 0xa70 bytes (9%) free.
+[3/11] No install step for 'bootloader'
+[4/11] Completed 'bootloader'
+[5/11] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/audio_player.cpp.obj
+FAILED: esp-idf/main/CMakeFiles/__idf_main.dir/audio_player.cpp.obj 
+ccache C:\Espressif\tools\xtensa-esp-elf\esp-14.2.0_20260121\xtensa-esp-elf\bin\xtensa-esp32-elf-g++.exe -DESP_PLATFORM -DIDF_VER=\"v5.5.6\" -DMBEDTLS_CONFIG_FILE=\"mbedtls/esp_config.h\" -DSOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE -DSOC_XTAL_FREQ_MHZ=CONFIG_XTAL_FREQ -DUNITY_INCLUDE_CONFIG_H -D_GLIBCXX_HAVE_POSIX_SEMAPHORE -D_GLIBCXX_USE_POSIX_SEMAPHORE -D_GNU_SOURCE -D_POSIX_READER_WRITER_LOCKS -IC:/Users/USER/Documents/audio_player/build/config -IC:/Users/USER/Documents/audio_player/main -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/newlib/platform_include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/freertos/config/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/freertos/config/include/freertos -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/freertos/config/xtensa/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/freertos/FreeRTOS-Kernel/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/freertos/FreeRTOS-Kernel/portable/xtensa/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/freertos/esp_additions/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_hw_support/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_hw_support/include/soc -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_hw_support/include/soc/esp32 -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_hw_support/dma/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_hw_support/ldo/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_hw_support/debug_probe/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_hw_support/mspi_timing_tuning/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_hw_support/mspi_timing_tuning/tuning_scheme_impl/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_hw_support/power_supply/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_hw_support/port/esp32/. -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_hw_support/port/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/heap/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/heap/tlsf -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/log/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/soc/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/soc/esp32 -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/soc/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/soc/esp32/register -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/hal/platform_port/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/hal/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/hal/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_rom/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_rom/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_rom/esp32/include/esp32 -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_rom/esp32 -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_common/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_system/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_system/port/soc -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_system/port/include/private -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/xtensa/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/xtensa/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/xtensa/deprecated_include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/lwip/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/lwip/include/apps -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/lwip/include/apps/sntp -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/lwip/lwip/src/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/lwip/port/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/lwip/port/freertos/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/lwip/port/esp32xx/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/lwip/port/esp32xx/include/arch -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/lwip/port/esp32xx/include/sys -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_driver_gpio/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_pm/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/mbedtls/port/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/mbedtls/mbedtls/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/mbedtls/mbedtls/library -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/mbedtls/esp_crt_bundle/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/mbedtls/mbedtls/3rdparty/everest/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/mbedtls/mbedtls/3rdparty/p256-m -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/mbedtls/mbedtls/3rdparty/p256-m/p256-m -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_app_format/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_bootloader_format/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/app_update/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/bootloader_support/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/bootloader_support/bootloader_flash/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_partition/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/efuse/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/efuse/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_mm/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/spi_flash/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_security/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/pthread/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_timer/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_driver_gptimer/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_ringbuf/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_driver_spi/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_psram/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_psram/device/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_driver_uart/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/vfs/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/app_trace/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_event/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/nvs_flash/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_phy/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_phy/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_driver_usb_serial_jtag/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_vfs_console/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_netif/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/wpa_supplicant/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/wpa_supplicant/port/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/wpa_supplicant/esp_supplicant/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_coex/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_wifi/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_wifi/include/local -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_wifi/wifi_apps/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_wifi/wifi_apps/nan_app/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_gdbstub/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/unity/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/unity/unity/src -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/cmock/CMock/src -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/console -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_driver_pcnt/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_driver_mcpwm/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_driver_ana_cmpr/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_driver_i2s/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/sdmmc/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_driver_sdmmc/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_driver_sdspi/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_driver_sdio/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_driver_dac/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_driver_bitscrambler/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_driver_rmt/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_driver_tsens/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_driver_sdm/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_driver_i2c/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_driver_ledc/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_driver_parlio/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_driver_twai/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/driver/deprecated -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/driver/i2c/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/driver/touch_sensor/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/driver/twai/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/driver/touch_sensor/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/http_parser -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp-tls -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp-tls/esp-tls-crypto -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_adc/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_adc/interface -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_adc/esp32/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_adc/deprecated/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_driver_isp/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_driver_cam/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_driver_cam/interface -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_driver_jpeg/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_driver_ppa/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_driver_touch_sens/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_driver_touch_sens/hw_ver1/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_eth/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_hal_ieee802154/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_hid/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/tcp_transport/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_http_client/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_http_server/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_https_ota/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_https_server/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_lcd/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_lcd/interface -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/protobuf-c/protobuf-c -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/protocomm/include/common -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/protocomm/include/security -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/protocomm/include/transports -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/protocomm/include/crypto/srp6a -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/protocomm/proto-c -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_local_ctrl/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/espcoredump/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/espcoredump/include/port/xtensa -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/wear_levelling/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/fatfs/diskio -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/fatfs/src -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/fatfs/vfs -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/idf_test/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/idf_test/include/esp32 -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/ieee802154/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/json/cJSON -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/mqtt/esp-mqtt/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/nvs_sec_provider/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/perfmon/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/rt/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/spiffs/include -IC:/Espressif/frameworks/esp-idf-v5.5.6/components/wifi_provisioning/include @"C:/Users/USER/Documents/audio_player/build/toolchain/cxxflags" -fdiagnostics-color=always -ffunction-sections -fdata-sections -Wall -Werror=all -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=deprecated-declarations -Wextra -Wno-error=extra -Wno-unused-parameter -Wno-sign-compare -Wno-enum-conversion -gdwarf-4 -ggdb -Og -fno-shrink-wrap -fmacro-prefix-map=C:/Users/USER/Documents/audio_player=. -fmacro-prefix-map=C:/Espressif/frameworks/esp-idf-v5.5.6=/IDF -fstrict-volatile-bitfields -fno-jump-tables -fno-tree-switch-conversion -std=gnu++2b -fexceptions -fuse-cxa-atexit -MD -MT esp-idf/main/CMakeFiles/__idf_main.dir/audio_player.cpp.obj -MF esp-idf\main\CMakeFiles\__idf_main.dir\audio_player.cpp.obj.d -o esp-idf/main/CMakeFiles/__idf_main.dir/audio_player.cpp.obj -c C:/Users/USER/Documents/audio_player/main/audio_player.cpp
+C:/Users/USER/Documents/audio_player/main/audio_player.cpp:45:2: error: expected '}' at end of input
+   45 | }
+      |  ^
+In file included from C:/Users/USER/Documents/audio_player/main/audio_player.cpp:4:
+C:/Users/USER/Documents/audio_player/main/AppAudio.hpp:19:16: note: to match this '{'
+   19 | class AppAudio {
+      |                ^
+C:/Users/USER/Documents/audio_player/main/AppAudio.hpp: In member function 'void app::AppAudio::init()':
+C:/Users/USER/Documents/audio_player/main/AppAudio.hpp:30:5: error: 'm_event_queue' was not declared in this scope
+   30 |     m_event_queue = xQueueCreate(10, sizeof(eAudioEvent));
+      |     ^~~~~~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/AppAudio.hpp:32:7: error: 'dfpInit' was not declared in this scope
+   32 |       dfpInit();
+      |       ^~~~~~~
+C:/Users/USER/Documents/audio_player/main/AppAudio.hpp:33:19: error: 'dfpRxTask' was not declared in this scope
+   33 |       xTaskCreate(dfpRxTask, "dfp_rx", 3072, this, 2, nullptr);
+      |                   ^~~~~~~~~
+In file included from C:/Espressif/frameworks/esp-idf-v5.5.6/components/hal/include/hal/gpio_types.h:12,
+                 from C:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_driver_gpio/include/driver/gpio.h:15,
+                 from C:/Users/USER/Documents/audio_player/main/AppButton.hpp:2,
+                 from C:/Users/USER/Documents/audio_player/main/audio_player.cpp:5:
+C:/Espressif/frameworks/esp-idf-v5.5.6/components/soc/esp32/include/soc/gpio_num.h:10:8: error: expected unqualified-id before string constant
+   10 | extern "C" {
+      |        ^~~
+C:/Espressif/frameworks/esp-idf-v5.5.6/components/hal/include/hal/gpio_types.h:16:8: error: expected unqualified-id before string constant
+   16 | extern "C" {
+      |        ^~~
+In file included from C:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_driver_gpio/include/driver/gpio.h:16:
+C:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_rom/include/esp_rom_gpio.h:10:8: error: expected unqualified-id before string constant
+   10 | extern "C" {
+      |        ^~~
+In file included from C:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_driver_gpio/include/driver/gpio_etm.h:10,
+                 from C:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_driver_gpio/include/driver/gpio.h:17:
+C:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_hw_support/include/esp_etm.h:13:8: error: expected unqualified-id before string constant
+   13 | extern "C" {
+      |        ^~~
+C:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_driver_gpio/include/driver/gpio_etm.h:13:8: error: expected unqualified-id before string constant
+   13 | extern "C" {
+      |        ^~~
+C:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_driver_gpio/include/driver/gpio.h:20:8: error: expected unqualified-id before string constant
+   20 | extern "C" {
+      |        ^~~
+In file included from C:/Users/USER/Documents/audio_player/main/AppButton.hpp:4:
+C:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_timer/include/esp_timer.h:43:8: error: expected unqualified-id before string constant
+   43 | extern "C" {
+      |        ^~~
+C:/Users/USER/Documents/audio_player/main/AppButton.hpp:9:1: error: 'namespace' definition is not allowed here
+    9 | namespace app {
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/ios:41,
+                 from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/istream:40,
+                 from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/fstream:40,
+                 from C:/Users/USER/Documents/audio_player/main/AppNav.hpp:2,
+                 from C:/Users/USER/Documents/audio_player/main/audio_player.cpp:6:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/exception:41:8: error: expected unqualified-id before string constant
+   41 | extern "C++" {
+      |        ^~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/exception_ptr.h:36,
+                 from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/exception:166:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/cxxabi_init_exception.h:50:1: error: 'namespace' definition is not allowed here
+   50 | namespace std
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/cxxabi_init_exception.h:55:1: error: 'namespace' definition is not allowed here
+   55 | namespace __cxxabiv1
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/exception_ptr.h:37:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/typeinfo:44:8: error: expected unqualified-id before string constant
+   44 | extern "C++" {
+      |        ^~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/exception_ptr.h:50:8: error: expected unqualified-id before string constant
+   50 | extern "C++" {
+      |        ^~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/exception:167:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/nested_exception.h:40:8: error: expected unqualified-id before string constant
+   40 | extern "C++" {
+      |        ^~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/ios_base.h:39,
+                 from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/ios:44:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/ext/atomicity.h:41:1: error: 'namespace' definition is not allowed here
+   41 | namespace __gnu_cxx _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/ios_base.h:41:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/locale_classes.h:47:1: error: 'namespace' definition is not allowed here
+   47 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/locale_classes.h:883:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/locale_classes.tcc:39:1: error: 'namespace' definition is not allowed here
+   39 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/system_error:41,
+                 from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/ios_base.h:46:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/no-rtti/bits/error_constants.h:36:1: error: 'namespace' definition is not allowed here
+   36 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/system_error:43:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/stdexcept:41:1: error: 'namespace' definition is not allowed here
+   41 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/system_error:48:1: error: 'namespace' definition is not allowed here
+   48 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/system_error:598:1: error: 'namespace' definition is not allowed here
+  598 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/ios_base.h:49:1: error: 'namespace' definition is not allowed here
+   49 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/ios:45:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/streambuf:47:1: error: 'namespace' definition is not allowed here
+   47 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/streambuf:860:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/streambuf.tcc:39:1: error: 'namespace' definition is not allowed here
+   39 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/stdio.h:29,
+                 from C:/Espressif/frameworks/esp-idf-v5.5.6/components/newlib/platform_include/stdio.h:8,
+                 from C:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_common/include/esp_err.h:10,
+                 from C:/Users/USER/Documents/audio_player/main/audio_player.cpp:1:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/wctype.h:18:1: error: expected unqualified-id before string constant
+   18 | _BEGIN_STD_C
+      | ^~~~~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/locale_facets.h:39,
+                 from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/basic_ios.h:37,
+                 from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/ios:46:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/cwctype:80:1: error: 'namespace' definition is not allowed here
+   80 | namespace std
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/locale_facets.h:41:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/no-rtti/bits/ctype_base.h:31:1: error: 'namespace' definition is not allowed here
+   31 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/locale_facets.h:48:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/streambuf_iterator.h:39:1: error: 'namespace' definition is not allowed here
+   39 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/locale_facets.h:50:1: error: 'namespace' definition is not allowed here
+   50 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/locale_facets.h:1546:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/no-rtti/bits/ctype_inline.h:37:1: error: 'namespace' definition is not allowed here
+   37 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/locale_facets.h:1548:1: error: 'namespace' definition is not allowed here
+ 1548 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/locale_facets.h:2687:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/locale_facets.tcc:35:1: error: 'namespace' definition is not allowed here
+   35 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/basic_ios.h:41:1: error: 'namespace' definition is not allowed here
+   41 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/basic_ios.h:520:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/basic_ios.tcc:35:1: error: 'namespace' definition is not allowed here
+   35 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/format:43,
+                 from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/ostream:43,
+                 from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/istream:41:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/array:54:1: error: 'namespace' definition is not allowed here
+   54 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/format:44:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/charconv:52:1: error: 'namespace' definition is not allowed here
+   52 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/format:46:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/limits:158:1: error: 'namespace' definition is not allowed here
+  158 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/locale_facets_nonio.h:39,
+                 from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/locale:43,
+                 from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/format:47:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/ctime:58:1: error: 'namespace' definition is not allowed here
+   58 | namespace std
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/locale_facets_nonio.h:41:1: error: 'namespace' definition is not allowed here
+   41 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/locale_facets_nonio.h:352:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/no-rtti/bits/time_members.h:37:1: error: 'namespace' definition is not allowed here
+   37 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/locale_facets_nonio.h:354:1: error: 'namespace' definition is not allowed here
+  354 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/locale_facets_nonio.h:2064:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/no-rtti/bits/messages_members.h:36:1: error: 'namespace' definition is not allowed here
+   36 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/locale_facets_nonio.h:2067:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/codecvt.h:44:1: error: 'namespace' definition is not allowed here
+   44 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/locale_facets_nonio.h:2069:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/locale_facets_nonio.tcc:35:1: error: 'namespace' definition is not allowed here
+   35 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/locale:45:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/locale_conv.h:42:1: error: 'namespace' definition is not allowed here
+   42 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/optional:45,
+                 from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/format:48:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/enable_special_members.h:37:1: error: 'namespace' definition is not allowed here
+   37 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/optional:58:1: error: 'namespace' definition is not allowed here
+   58 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/format:49:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/span:47:1: error: 'namespace' definition is not allowed here
+   47 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/variant:45,
+                 from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/format:52:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/parse_numbers.h:42:1: error: 'namespace' definition is not allowed here
+   42 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/variant:59:1: error: 'namespace' definition is not allowed here
+   59 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/format:55:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/ranges_algobase.h:43:1: error: 'namespace' definition is not allowed here
+   43 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algo.h:59,
+                 from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/unicode.h:39,
+                 from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/format:58:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/algorithmfwd.h:42:1: error: 'namespace' definition is not allowed here
+   42 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algo.h:61:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/stl_heap.h:63:1: error: 'namespace' definition is not allowed here
+   63 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algo.h:65:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/uniform_int_dist.h:41:1: error: 'namespace' definition is not allowed here
+   41 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algo.h:69:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/stl_tempbuf.h:65:1: error: 'namespace' definition is not allowed here
+   65 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/stl_algo.h:77:1: error: 'namespace' definition is not allowed here
+   77 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/unicode.h:44:1: error: 'namespace' definition is not allowed here
+   44 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/format:66:1: error: 'namespace' definition is not allowed here
+   66 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/ostream:49:1: error: 'namespace' definition is not allowed here
+   49 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/ostream:1017:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/ostream.tcc:41:1: error: 'namespace' definition is not allowed here
+   41 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/istream:43:1: error: 'namespace' definition is not allowed here
+   43 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/istream:1106:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/istream.tcc:41:1: error: 'namespace' definition is not allowed here
+   41 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/no-rtti/bits/basic_file.h:40,
+                 from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/fstream:44:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/no-rtti/bits/c++io.h:38:1: error: 'namespace' definition is not allowed here
+   38 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/xtensa-esp-elf/esp32/no-rtti/bits/basic_file.h:44:1: error: 'namespace' definition is not allowed here
+   44 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/fstream:57:1: error: 'namespace' definition is not allowed here
+   57 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/fstream:1360:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/fstream.tcc:43:1: error: 'namespace' definition is not allowed here
+   43 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/vector:65,
+                 from C:/Users/USER/Documents/audio_player/main/AppNav.hpp:4:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/stl_uninitialized.h:70:1: error: 'namespace' definition is not allowed here
+   70 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/vector:66:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/stl_vector.h:77:1: error: 'namespace' definition is not allowed here
+   77 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/vector:67:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/stl_bvector.h:68:1: error: 'namespace' definition is not allowed here
+   68 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/vector:72:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/vector.tcc:59:1: error: 'namespace' definition is not allowed here
+   59 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/vector.tcc:1218:1: error: 'namespace' definition is not allowed here
+ 1218 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/vector:87:1: error: 'namespace' definition is not allowed here
+   87 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/vector:106:1: error: 'namespace' definition is not allowed here
+  106 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/algorithm:63,
+                 from C:/Users/USER/Documents/audio_player/main/json.hpp:21,
+                 from C:/Users/USER/Documents/audio_player/main/AppNav.hpp:6:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/ranges_algo.h:43:1: error: 'namespace' definition is not allowed here
+   43 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/pstl/glue_algorithm_defs.h:15,
+                 from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/algorithm:85:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/pstl/execution_defs.h:15:1: error: 'namespace' definition is not allowed here
+   15 | namespace __pstl
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/pstl/glue_algorithm_defs.h:17:1: error: 'namespace' definition is not allowed here
+   17 | namespace std
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/functional:59,
+                 from C:/Users/USER/Documents/audio_player/main/json.hpp:23:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/std_function.h:45:1: error: 'namespace' definition is not allowed here
+   45 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/hashtable_policy.h:38,
+                 from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/hashtable.h:35,
+                 from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/unordered_map.h:33,
+                 from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/unordered_map:41,
+                 from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/functional:63:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/ext/aligned_buffer.h:40:1: error: 'namespace' definition is not allowed here
+   40 | namespace __gnu_cxx
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/hashtable_policy.h:42:1: error: 'namespace' definition is not allowed here
+   42 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/hashtable.h:39:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/node_handle.h:44:1: error: 'namespace' definition is not allowed here
+   44 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/hashtable.h:42:1: error: 'namespace' definition is not allowed here
+   42 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/unordered_map.h:38:1: error: 'namespace' definition is not allowed here
+   38 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/unordered_map:43:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/erase_if.h:39:1: error: 'namespace' definition is not allowed here
+   39 | namespace std
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/unordered_map:59:1: error: 'namespace' definition is not allowed here
+   59 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/unordered_map:80:1: error: 'namespace' definition is not allowed here
+   80 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/functional:74:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/move_only_function.h:42:1: error: 'namespace' definition is not allowed here
+   42 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/move_only_function.h:201:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/mofunc_impl.h:43:1: error: 'namespace' definition is not allowed here
+   43 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/move_only_function.h:203:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/mofunc_impl.h:43:1: error: 'namespace' definition is not allowed here
+   43 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/move_only_function.h:205:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/mofunc_impl.h:43:1: error: 'namespace' definition is not allowed here
+   43 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/move_only_function.h:207:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/mofunc_impl.h:43:1: error: 'namespace' definition is not allowed here
+   43 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/move_only_function.h:210:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/mofunc_impl.h:43:1: error: 'namespace' definition is not allowed here
+   43 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/move_only_function.h:213:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/mofunc_impl.h:43:1: error: 'namespace' definition is not allowed here
+   43 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/functional:92:1: error: 'namespace' definition is not allowed here
+   92 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/iterator:65,
+                 from C:/Users/USER/Documents/audio_player/main/json.hpp:28:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/stream_iterator.h:40:1: error: 'namespace' definition is not allowed here
+   40 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/memory:70,
+                 from C:/Users/USER/Documents/audio_player/main/json.hpp:29:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/stl_raw_storage_iter.h:59:1: error: 'namespace' definition is not allowed here
+   59 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/memory:74:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/align.h:38:1: error: 'namespace' definition is not allowed here
+   38 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/memory:78:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/unique_ptr.h:47:1: error: 'namespace' definition is not allowed here
+   47 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/shared_ptr_base.h:53,
+                 from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/shared_ptr.h:53,
+                 from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/memory:80:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/allocated_ptr.h:40:1: error: 'namespace' definition is not allowed here
+   40 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/shared_ptr_base.h:62:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/ext/concurrence.h:40:1: error: 'namespace' definition is not allowed here
+   40 | namespace __gnu_cxx _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/shared_ptr_base.h:70:1: error: 'namespace' definition is not allowed here
+   70 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/shared_ptr.h:55:1: error: 'namespace' definition is not allowed here
+   55 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/memory:81:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/shared_ptr_atomic.h:62:1: error: 'namespace' definition is not allowed here
+   62 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/memory:86:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/backward/auto_ptr.h:36:1: error: 'namespace' definition is not allowed here
+   36 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/memory:90:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/ranges_uninitialized.h:38:1: error: 'namespace' definition is not allowed here
+   38 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/memory:95:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/out_ptr.h:42:1: error: 'namespace' definition is not allowed here
+   42 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/memory:171:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/pstl/glue_memory_defs.h:15:1: error: 'namespace' definition is not allowed here
+   15 | namespace std
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/utility:68,
+                 from C:/Users/USER/Documents/audio_player/main/json.hpp:31:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/stl_relops.h:62:1: error: 'namespace' definition is not allowed here
+   62 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/utility:98:1: error: 'namespace' definition is not allowed here
+   98 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/forward_list:40,
+                 from C:/Users/USER/Documents/audio_player/main/json.hpp:173:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/forward_list.h:44:1: error: 'namespace' definition is not allowed here
+   44 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/forward_list:42:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/forward_list.tcc:33:1: error: 'namespace' definition is not allowed here
+   33 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/forward_list:56:1: error: 'namespace' definition is not allowed here
+   56 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/forward_list:69:1: error: 'namespace' definition is not allowed here
+   69 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/map:62,
+                 from C:/Users/USER/Documents/audio_player/main/json.hpp:175:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/stl_tree.h:75:1: error: 'namespace' definition is not allowed here
+   75 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/map:63:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/stl_map.h:66:1: error: 'namespace' definition is not allowed here
+   66 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/map:64:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/stl_multimap.h:64:1: error: 'namespace' definition is not allowed here
+   64 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/map:82:1: error: 'namespace' definition is not allowed here
+   82 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/map:101:1: error: 'namespace' definition is not allowed here
+  101 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/math.h:10:1: error: expected unqualified-id before string constant
+   10 | _BEGIN_STD_C
+      | ^~~~~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/valarray:39,
+                 from C:/Users/USER/Documents/audio_player/main/json.hpp:184:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/cmath:83:8: error: expected unqualified-id before string constant
+   83 | extern "C++"
+      |        ^~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/valarray:46:1: error: 'namespace' definition is not allowed here
+   46 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/valarray:102:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/valarray_array.h:42:1: error: 'namespace' definition is not allowed here
+   42 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/valarray_array.h:675:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/valarray_array.tcc:35:1: error: 'namespace' definition is not allowed here
+   35 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/valarray_before.h:37,
+                 from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/valarray:103:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/slice_array.h:37:1: error: 'namespace' definition is not allowed here
+   37 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/valarray_before.h:39:1: error: 'namespace' definition is not allowed here
+   39 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/valarray:105:1: error: 'namespace' definition is not allowed here
+  105 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/valarray:605:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/valarray_after.h:37:1: error: 'namespace' definition is not allowed here
+   37 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/valarray:607:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/gslice.h:37:1: error: 'namespace' definition is not allowed here
+   37 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/valarray:608:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/gslice_array.h:37:1: error: 'namespace' definition is not allowed here
+   37 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/valarray:609:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/mask_array.h:37:1: error: 'namespace' definition is not allowed here
+   37 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/valarray:610:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/indirect_array.h:37:1: error: 'namespace' definition is not allowed here
+   37 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/valarray:612:1: error: 'namespace' definition is not allowed here
+  612 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:261:1: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+  261 | NLOHMANN_JSON_NAMESPACE_BEGIN
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:275:1: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+  275 | NLOHMANN_JSON_NAMESPACE_BEGIN
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:2967:1: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+ 2967 | NLOHMANN_JSON_NAMESPACE_BEGIN
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:3080:1: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+ 3080 | NLOHMANN_JSON_NAMESPACE_BEGIN
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:3157:1: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+ 3157 | NLOHMANN_JSON_NAMESPACE_BEGIN
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:3203:1: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+ 3203 | NLOHMANN_JSON_NAMESPACE_BEGIN
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:3394:1: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+ 3394 | NLOHMANN_JSON_NAMESPACE_BEGIN
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:3456:1: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+ 3456 | NLOHMANN_JSON_NAMESPACE_BEGIN
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:3476:1: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+ 3476 | NLOHMANN_JSON_NAMESPACE_BEGIN
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:3512:5: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+ 3512 |     NLOHMANN_JSON_NAMESPACE_BEGIN
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:3565:1: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+ 3565 | NLOHMANN_JSON_NAMESPACE_BEGIN
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from C:/Users/USER/Documents/audio_player/main/json.hpp:4348:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/cstring:72:8: error: expected unqualified-id before string constant
+   72 | extern "C++"
+      |        ^~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:4357:1: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+ 4357 | NLOHMANN_JSON_NAMESPACE_BEGIN
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:4500:1: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+ 4500 | NLOHMANN_JSON_NAMESPACE_BEGIN
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:4771:1: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+ 4771 | NLOHMANN_JSON_NAMESPACE_BEGIN
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/chrono.h:37,
+                 from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/fs_fwd.h:37,
+                 from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/filesystem:51,
+                 from C:/Users/USER/Documents/audio_player/main/json.hpp:4804:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/ratio:45:1: error: 'namespace' definition is not allowed here
+   45 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/chrono.h:49:1: error: 'namespace' definition is not allowed here
+   49 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/fs_fwd.h:39:1: error: 'namespace' definition is not allowed here
+   39 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/quoted_string.h:38,
+                 from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/iomanip:50,
+                 from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/fs_path.h:38,
+                 from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/filesystem:52:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/sstream:55:1: error: 'namespace' definition is not allowed here
+   55 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/sstream:1238:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/sstream.tcc:39:1: error: 'namespace' definition is not allowed here
+   39 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/quoted_string.h:40:1: error: 'namespace' definition is not allowed here
+   40 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/iomanip:54:1: error: 'namespace' definition is not allowed here
+   54 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/fs_path.h:39:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/codecvt:43:1: error: 'namespace' definition is not allowed here
+   43 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/fs_path.h:57:1: error: 'namespace' definition is not allowed here
+   57 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/filesystem:53:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/fs_dir.h:44:1: error: 'namespace' definition is not allowed here
+   44 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/filesystem:54:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/fs_ops.h:37:1: error: 'namespace' definition is not allowed here
+   37 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:4805:1: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+ 4805 | NLOHMANN_JSON_NAMESPACE_BEGIN
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:4820:1: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+ 4820 | NLOHMANN_JSON_NAMESPACE_BEGIN
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/ranges:71,
+                 from C:/Users/USER/Documents/audio_player/main/json.hpp:5407:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/elements_of.h:43:1: error: 'namespace' definition is not allowed here
+   43 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/ranges:80:1: error: 'namespace' definition is not allowed here
+   80 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:5431:1: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+ 5431 | NLOHMANN_JSON_NAMESPACE_BEGIN
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:5457:1: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+ 5457 | NLOHMANN_JSON_NAMESPACE_BEGIN
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:5638:1: error: 'namespace' definition is not allowed here
+ 5638 | namespace std
+      | ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:5665:5: error: a template declaration cannot appear at block scope
+ 5665 |     template <typename IteratorType>
+      |     ^~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:6131:1: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+ 6131 | NLOHMANN_JSON_NAMESPACE_BEGIN
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:6188:1: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+ 6188 | NLOHMANN_JSON_NAMESPACE_BEGIN
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:6302:1: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+ 6302 | NLOHMANN_JSON_NAMESPACE_BEGIN
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/numeric:62,
+                 from C:/Users/USER/Documents/audio_player/main/json.hpp:6460:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/bits/stl_numeric.h:64:1: error: 'namespace' definition is not allowed here
+   64 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/numeric:104:1: error: 'namespace' definition is not allowed here
+  104 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+In file included from C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/numeric:739:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/pstl/glue_numeric_defs.h:15:1: error: 'namespace' definition is not allowed here
+   15 | namespace std
+      | ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:6479:1: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+ 6479 | NLOHMANN_JSON_NAMESPACE_BEGIN
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:7048:1: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+ 7048 | NLOHMANN_JSON_NAMESPACE_BEGIN
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:8671:1: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+ 8671 | NLOHMANN_JSON_NAMESPACE_BEGIN
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:9664:1: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+ 9664 | NLOHMANN_JSON_NAMESPACE_BEGIN
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:9813:1: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+ 9813 | NLOHMANN_JSON_NAMESPACE_BEGIN
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:12885:1: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+12885 | NLOHMANN_JSON_NAMESPACE_BEGIN
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:13409:1: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+13409 | NLOHMANN_JSON_NAMESPACE_BEGIN
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:13528:1: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+13528 | NLOHMANN_JSON_NAMESPACE_BEGIN
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:13580:1: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+13580 | NLOHMANN_JSON_NAMESPACE_BEGIN
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:14340:1: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+14340 | NLOHMANN_JSON_NAMESPACE_BEGIN
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:14473:1: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+14473 | NLOHMANN_JSON_NAMESPACE_BEGIN
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:14534:1: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+14534 | NLOHMANN_JSON_NAMESPACE_BEGIN
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:15513:1: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+15513 | NLOHMANN_JSON_NAMESPACE_BEGIN
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:15640:1: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+15640 | NLOHMANN_JSON_NAMESPACE_BEGIN
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:15767:1: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+15767 | NLOHMANN_JSON_NAMESPACE_BEGIN
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:17641:1: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+17641 | NLOHMANN_JSON_NAMESPACE_BEGIN
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:18755:1: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+18755 | NLOHMANN_JSON_NAMESPACE_BEGIN
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:19740:1: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+19740 | NLOHMANN_JSON_NAMESPACE_BEGIN
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from C:/Users/USER/Documents/audio_player/main/json.hpp:20081:
+C:/Espressif/tools/xtensa-esp-elf/esp-14.2.0_20260121/xtensa-esp-elf/xtensa-esp-elf/include/c++/14.2.0/any:45:1: error: 'namespace' definition is not allowed here
+   45 | namespace std _GLIBCXX_VISIBILITY(default)
+      | ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:146:5: error: 'namespace' definition is not allowed here
+  146 |     namespace nlohmann                               \
+      |     ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:20091:1: note: in expansion of macro 'NLOHMANN_JSON_NAMESPACE_BEGIN'
+20091 | NLOHMANN_JSON_NAMESPACE_BEGIN
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:25258:1: error: 'namespace' definition is not allowed here
+25258 | namespace std // NOLINT(cert-dcl58-cpp)
+      | ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:25310:15: error: 'nlohmann' has not been declared
+25310 |         using nlohmann::literals::json_literals::operator ""_json; // NOLINT(misc-unused-using-decls,google-global-names-in-headers)
+      |               ^~~~~~~~
+C:/Users/USER/Documents/audio_player/main/json.hpp:25311:15: error: 'nlohmann' has not been declared
+25311 |         using nlohmann::literals::json_literals::operator ""_json_pointer; //NOLINT(misc-unused-using-decls,google-global-names-in-headers)
+      |               ^~~~~~~~
+C:/Users/USER/Documents/audio_player/main/AppNav.hpp:8:1: error: 'namespace' definition is not allowed here
+    8 | namespace app {
+      | ^~~~~~~~~
+In file included from C:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_driver_i2c/include/driver/i2c_types.h:11,
+                 from C:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_driver_i2c/include/driver/i2c_master.h:11,
+                 from C:/Users/USER/Documents/audio_player/main/OledDisplay.hpp:4,
+                 from C:/Users/USER/Documents/audio_player/main/AppUi.hpp:13,
+                 from C:/Users/USER/Documents/audio_player/main/audio_player.cpp:7:
+C:/Espressif/frameworks/esp-idf-v5.5.6/components/hal/include/hal/i2c_types.h:10:8: error: expected unqualified-id before string constant
+   10 | extern "C" {
+      |        ^~~
+C:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_driver_i2c/include/driver/i2c_types.h:16:8: error: expected unqualified-id before string constant
+   16 | extern "C" {
+      |        ^~~
+C:/Espressif/frameworks/esp-idf-v5.5.6/components/esp_driver_i2c/include/driver/i2c_master.h:15:8: error: expected unqualified-id before string constant
+   15 | extern "C" {
+      |        ^~~
+C:/Users/USER/Documents/audio_player/main/OledDisplay.hpp:9:1: error: 'namespace' definition is not allowed here
+    9 | namespace app {
+      | ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/AppUi.hpp:15:1: error: 'namespace' definition is not allowed here
+   15 | namespace app {
+      | ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/audio_player.cpp:11:11: error: expected identifier before '{' token
+   11 | namespace {
+      |           ^
+C:/Users/USER/Documents/audio_player/main/audio_player.cpp:13:6: error: 'AppNav' is not a member of 'app'
+   13 | app::AppNav m_app_nav;
+      |      ^~~~~~
+C:/Users/USER/Documents/audio_player/main/audio_player.cpp:14:6: error: 'AppButton' is not a member of 'app'
+   14 | app::AppButton m_app_btn;
+      |      ^~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/audio_player.cpp:16:6: error: 'AppUi' is not a member of 'app'
+   16 | app::AppUi m_app_ui;
+      |      ^~~~~
+C:/Users/USER/Documents/audio_player/main/audio_player.cpp:18:23: warning: empty parentheses were disambiguated as a function declaration [-Wvexing-parse]
+   18 | esp_err_t mountStorage() {
+      |                       ^~
+C:/Users/USER/Documents/audio_player/main/audio_player.cpp:18:23: note: remove parentheses to default-initialize a variable
+   18 | esp_err_t mountStorage() {
+      |                       ^~
+      |                       --
+C:/Users/USER/Documents/audio_player/main/audio_player.cpp:18:23: note: or replace parentheses with braces to value-initialize a variable
+C:/Users/USER/Documents/audio_player/main/audio_player.cpp:18:26: error: a function-definition is not allowed here before '{' token
+   18 | esp_err_t mountStorage() {
+      |                          ^
+C:/Users/USER/Documents/audio_player/main/audio_player.cpp:15:15: warning: unused variable 'm_app_audio' [-Wunused-variable]
+   15 | app::AppAudio m_app_audio;
+      |               ^~~~~~~~~~~
+C:/Users/USER/Documents/audio_player/main/audio_player.cpp:30:8: error: expected unqualified-id before string constant
+   30 | extern "C" void app_main(void) {
+      |        ^~~
+C:/Users/USER/Documents/audio_player/main/audio_player.cpp:45:2: error: expected '}' at end of input
+   45 | }
+      |  ^
+C:/Users/USER/Documents/audio_player/main/AppAudio.hpp:31:23: note: to match this '{'
+   31 |     if (USE_DFPLAYER) {
+      |                       ^
+C:/Users/USER/Documents/audio_player/main/audio_player.cpp:9:20: warning: unused variable 'TAG' [-Wunused-variable]
+    9 | static const char *TAG = "audio_player";
+      |                    ^~~
+C:/Users/USER/Documents/audio_player/main/audio_player.cpp:45:2: error: expected '}' at end of input
+   45 | }
+      |  ^
+C:/Users/USER/Documents/audio_player/main/AppAudio.hpp:29:15: note: to match this '{'
+   29 |   void init() {
+      |               ^
+C:/Users/USER/Documents/audio_player/main/audio_player.cpp: At global scope:
+C:/Users/USER/Documents/audio_player/main/audio_player.cpp:45:2: error: expected unqualified-id at end of input
+   45 | }
+      |  ^
+C:/Users/USER/Documents/audio_player/main/audio_player.cpp:45:2: error: expected '}' at end of input
+C:/Users/USER/Documents/audio_player/main/AppAudio.hpp:12:15: note: to match this '{'
+   12 | namespace app {
+      |               ^
+ninja: build stopped: subcommand failed.

@@ -1,0 +1,123 @@
+Command: C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe C:/Espressif/frameworks/esp-idf-v5.5.6/tools/idf_monitor.py -p COM4 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 C:\Users\USER\Documents\audio_player\build\audio_player.elf C:\Users\USER\Documents\audio_player\build\bootloader\bootloader.elf --force-color -m 'C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe' 'C:/Espressif/frameworks/esp-idf-v5.5.6/\tools\idf.py' '-p' 'COM4'
+C�
+B��J��ѹesp32: SPI F�ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6180
+load:0x40078000,len:15852
+load:0x40080400,len:3876
+entry 0x4008063c
+[0;32mI (27) boot: ESP-IDF v5.5.6 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Nov  7 2026 10:16:59[0m
+[0;32mI (28) boot: chip revision: v3.1[0m
+[0;32mI (29) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (32) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (36) boot.esp32: SPI Flash Size : 4MB[0m
+[0;32mI (39) boot: Partition Table:[0m
+[0;32mI (42) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (48) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (55) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (61) boot:  2 factory          factory app      00 00 00010000 00200000[0m
+[0;32mI (68) boot:  3 storage          Unknown data     01 82 00210000 001f0000[0m
+[0;32mI (75) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=20a8ch (133772) map[0m
+[0;32mI (128) esp_image: segment 1: paddr=00030ab4 vaddr=3ffb0000 size=032bch ( 12988) load[0m
+[0;32mI (133) esp_image: segment 2: paddr=00033d78 vaddr=40080000 size=0c2a0h ( 49824) load[0m
+[0;32mI (153) esp_image: segment 3: paddr=00040020 vaddr=400d0020 size=5ac34h (371764) map[0m
+[0;32mI (280) esp_image: segment 4: paddr=0009ac5c vaddr=4008c2a0 size=02b2ch ( 11052) load[0m
+[0;32mI (285) esp_image: segment 5: paddr=0009d790 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (292) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (301) cpu_start: Multicore app[0m
+[0;32mI (309) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (309) cpu_start: Pro cpu start user code[0m
+[0;32mI (310) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (311) app_init: Application information:[0m
+[0;32mI (315) app_init: Project name:     audio_player[0m
+[0;32mI (320) app_init: App version:      c4456c3[0m
+[0;32mI (323) app_init: Compile time:     Nov  7 2026 10:17:28[0m
+[0;32mI (328) app_init: ELF file SHA256:  ac0dddf16...[0m
+[0;32mI (333) app_init: ESP-IDF:          v5.5.6[0m
+[0;32mI (337) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (340) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (344) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (349) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (355) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (360) heap_init: At 3FFB4EC0 len 0002B140 (172 KiB): DRAM[0m
+[0;32mI (365) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (370) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (376) heap_init: At 4008EDCC len 00011234 (68 KiB): IRAM[0m
+[0;33mW (382) spi_flash: Detected boya flash chip but using generic driver. For optimal functionality, enable `SPI_FLASH_SUPPORT_BOYA_CHIP` in menuconfig[0m
+[0;32mI (394) spi_flash: detected chip: generic[0m
+[0;32mI (398) spi_flash: flash io: dio[0m
+[0;32mI (402) main_task: Started on CPU0[0m
+[0;32mI (402) main_task: Calling app_main()[0m
+[0;32mI (572) audio_player: Animals loaded: 4[0m
+[0;33mW (3072) AppAudio: DFPlayer: card not found. Insert the SD card with folder mp3[0m
+[0;33mW (3102) AppAudio: DFPlayer: card not found. Insert the SD card with folder mp3[0m
+[1;31mE (13182) OledDisplay: No OLED at 0x3C or 0x3D. Check wiring and power.[0m
+[0;33mW (13182) AppUi: OLED not found: running without the screen[0m
+[0;32mI (13182) audio_player: Ready. Use the buttons to control playback.[0m
+[0;32mI (13182) main_task: Returned from app_main()[0m
+[0;32mI (116002) AppUi: Track: Donkey (2/4) | focus: playlist | volume: 50 | stopped[0m
+[0;32mI (120742) AppUi: Track: Goose (3/4) | focus: playlist | volume: 50 | stopped[0m
+[0;32mI (121612) AppUi: Track: Sheep (4/4) | focus: playlist | volume: 50 | stopped[0m
+[0;32mI (122382) AppUi: Track: Dog (1/4) | focus: playlist | volume: 50 | stopped[0m
+[0;32mI (174152) AppUi: Focus: volume[0m
+[0;32mI (174152) AppUi: Track: Dog (1/4) | focus: volume | volume: 50 | stopped[0m
+[0;32mI (175322) AppUi: Focus: playlist[0m
+[0;32mI (175322) AppUi: Track: Dog (1/4) | focus: playlist | volume: 50 | stopped[0m
+[0;32mI (179992) AppUi: Focus: volume[0m
+[0;32mI (179992) AppUi: Track: Dog (1/4) | focus: volume | volume: 50 | stopped[0m
+[0;32mI (181592) AppAudio: Mute: ON[0m
+[0;32mI (181592) AppUi: Track: Dog (1/4) | focus: volume | volume: 50 (muted) | stopped[0m
+[0;33mW (181622) AppAudio: DFPlayer: card not found. Insert the SD card with folder mp3[0m
+[0;32mI (184132) AppUi: Focus: playlist[0m
+[0;32mI (184132) AppUi: Track: Dog (1/4) | focus: playlist | volume: 50 (muted) | stopped[0m
+[0;32mI (190762) AppUi: Track: Donkey (2/4) | focus: playlist | volume: 50 (muted) | stopped[0m
+[0;32mI (192682) AppUi: Track: Goose (3/4) | focus: playlist | volume: 50 (muted) | stopped[0m
+[0;32mI (195752) AppUi: Track: Sheep (4/4) | focus: playlist | volume: 50 (muted) | stopped[0m
+[0;32mI (199852) AppUi: Track: Goose (3/4) | focus: playlist | volume: 50 (muted) | stopped[0m
+[0;32mI (200132) AppUi: Track: Donkey (2/4) | focus: playlist | volume: 50 (muted) | stopped[0m
+[0;32mI (203192) AppUi: Track: Dog (1/4) | focus: playlist | volume: 50 (muted) | stopped[0m
+[0;32mI (204502) AppUi: Track: Sheep (4/4) | focus: playlist | volume: 50 (muted) | stopped[0m
+[0;32mI (205922) AppUi: Track: Goose (3/4) | focus: playlist | volume: 50 (muted) | stopped[0m
+[0;32mI (381912) AppUi: Focus: volume[0m
+[0;32mI (381912) AppUi: Track: Goose (3/4) | focus: volume | volume: 50 (muted) | stopped[0m
+[0;32mI (382732) AppAudio: Volume: 60[0m
+[0;32mI (382732) AppUi: Track: Goose (3/4) | focus: volume | volume: 60 (muted) | stopped[0m
+[0;33mW (382762) AppAudio: DFPlayer: card not found. Insert the SD card with folder mp3[0m
+[0;32mI (385352) AppUi: Focus: playlist[0m
+[0;32mI (385352) AppUi: Track: Goose (3/4) | focus: playlist | volume: 60 (muted) | stopped[0m
+[0;32mI (386082) AppUi: Track: Donkey (2/4) | focus: playlist | volume: 60 (muted) | stopped[0m
+[0;32mI (388782) AppUi: Focus: volume[0m
+[0;32mI (388782) AppUi: Track: Donkey (2/4) | focus: volume | volume: 60 (muted) | stopped[0m
+[0;32mI (389432) AppAudio: Volume: 70[0m
+[0;32mI (389432) AppUi: Track: Donkey (2/4) | focus: volume | volume: 70 (muted) | stopped[0m
+[0;33mW (389462) AppAudio: DFPlayer: card not found. Insert the SD card with folder mp3[0m
+[0;32mI (391622) AppUi: Focus: playlist[0m
+[0;32mI (391622) AppUi: Track: Donkey (2/4) | focus: playlist | volume: 70 (muted) | stopped[0m
+[0;32mI (392252) AppUi: Track: Dog (1/4) | focus: playlist | volume: 70 (muted) | stopped[0m
+[0;32mI (393412) AppUi: Focus: volume[0m
+[0;32mI (393412) AppUi: Track: Dog (1/4) | focus: volume | volume: 70 (muted) | stopped[0m
+[0;32mI (393922) AppAudio: Volume: 60[0m
+[0;32mI (393922) AppUi: Track: Dog (1/4) | focus: volume | volume: 60 (muted) | stopped[0m
+[0;33mW (393952) AppAudio: DFPlayer: card not found. Insert the SD card with folder mp3[0m
+[0;32mI (395242) AppUi: Focus: playlist[0m
+[0;32mI (395242) AppUi: Track: Dog (1/4) | focus: playlist | volume: 60 (muted) | stopped[0m
+[0;32mI (395712) AppUi: Track: Sheep (4/4) | focus: playlist | volume: 60 (muted) | stopped[0m
+[0;32mI (397132) AppUi: Focus: volume[0m
+[0;32mI (397132) AppUi: Track: Sheep (4/4) | focus: volume | volume: 60 (muted) | stopped[0m
+[0;32mI (397652) AppAudio: Volume: 50[0m
+[0;32mI (397652) AppUi: Track: Sheep (4/4) | focus: volume | volume: 50 (muted) | stopped[0m
+[0;33mW (397682) AppAudio: DFPlayer: card not found. Insert the SD card with folder mp3[0m
+[0;32mI (496992) AppAudio: Mute: OFF[0m
+[0;32mI (496992) AppUi: Track: Sheep (4/4) | focus: volume | volume: 50 | stopped[0m
+[0;33mW (497022) AppAudio: DFPlayer: card not found. Insert the SD card with folder mp3[0m
+[0;32mI (501382) AppAudio: Volume: 60[0m
+[0;32mI (501382) AppUi: Track: Sheep (4/4) | focus: volume | volume: 60 | stopped[0m
+[0;33mW (501412) AppAudio: DFPlayer: card not found. Insert the SD card with folder mp3[0m
+[0;32mI (504242) AppAudio: Volume: 70[0m
+[0;32mI (504242) AppUi: Track: Sheep (4/4) | focus: volume | volume: 70 | stopped[0m
+[0;33mW (504272) AppAudio: DFPlayer: card not found. Insert the SD card with folder mp3[0m

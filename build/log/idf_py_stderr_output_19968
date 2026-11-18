@@ -1,0 +1,37 @@
+Command: C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe C:/Espressif/frameworks/esp-idf-v5.5.6/tools/idf_monitor.py -p COM4 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 C:\Users\USER\Documents\audio_player\build\audio_player.elf C:\Users\USER\Documents\audio_player\build\bootloader\bootloader.elf --force-color -m 'C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe' 'C:/Espressif/frameworks/esp-idf-v5.5.6/\tools\idf.py' '-p' 'COM4'
+--- WARNING: GDB cannot open serial ports accessed as COMx
+--- NOTE: Using \\.\COM4 instead...
+--- esp-idf-monitor 1.10.0 on \\.\COM4 115200
+--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H
+
+thread 'main' panicked at main.rs:220:10:
+Failed to start child process: Os { code: 4551, kind: Uncategorized, message: "An Application Control policy has blocked this file." }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+[1;31mxtensa-esp32-elf-addr2line -fiaC -e C:\Users\USER\Documents\audio_player\build\bootloader\bootloader.elf 0x40078000: Command '['xtensa-esp32-elf-addr2line', '-fiaC', '-e', 'C:\\Users\\USER\\Documents\\audio_player\\build\\bootloader\\bootloader.elf', '0x40078000']' returned non-zero exit status 101.[0m
+[1;31mELF file is missing or has changed, the build folder was probably modified.[0m
+
+thread 'main' panicked at main.rs:220:10:
+Failed to start child process: Os { code: 4551, kind: Uncategorized, message: "An Application Control policy has blocked this file." }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+[1;31mxtensa-esp32-elf-addr2line -fiaC -e C:\Users\USER\Documents\audio_player\build\audio_player.elf 0x40080400: Command '['xtensa-esp32-elf-addr2line', '-fiaC', '-e', 'C:\\Users\\USER\\Documents\\audio_player\\build\\audio_player.elf', '0x40080400']' returned non-zero exit status 101.[0m
+[1;31mELF file is missing or has changed, the build folder was probably modified.[0m
+
+thread 'main' panicked at main.rs:220:10:
+Failed to start child process: Os { code: 4551, kind: Uncategorized, message: "An Application Control policy has blocked this file." }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+[1;31mxtensa-esp32-elf-addr2line -fiaC -e C:\Users\USER\Documents\audio_player\build\bootloader\bootloader.elf 0x40080400: Command '['xtensa-esp32-elf-addr2line', '-fiaC', '-e', 'C:\\Users\\USER\\Documents\\audio_player\\build\\bootloader\\bootloader.elf', '0x40080400']' returned non-zero exit status 101.[0m
+[1;31mELF file is missing or has changed, the build folder was probably modified.[0m
+
+thread 'main' panicked at main.rs:220:10:
+Failed to start child process: Os { code: 4551, kind: Uncategorized, message: "An Application Control policy has blocked this file." }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+[1;31mxtensa-esp32-elf-addr2line -fiaC -e C:\Users\USER\Documents\audio_player\build\audio_player.elf 0x4008063c: Command '['xtensa-esp32-elf-addr2line', '-fiaC', '-e', 'C:\\Users\\USER\\Documents\\audio_player\\build\\audio_player.elf', '0x4008063c']' returned non-zero exit status 101.[0m
+[1;31mELF file is missing or has changed, the build folder was probably modified.[0m
+
+thread 'main' panicked at main.rs:220:10:
+Failed to start child process: Os { code: 4551, kind: Uncategorized, message: "An Application Control policy has blocked this file." }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+[1;31mxtensa-esp32-elf-addr2line -fiaC -e C:\Users\USER\Documents\audio_player\build\bootloader\bootloader.elf 0x4008063c: Command '['xtensa-esp32-elf-addr2line', '-fiaC', '-e', 'C:\\Users\\USER\\Documents\\audio_player\\build\\bootloader\\bootloader.elf', '0x4008063c']' returned non-zero exit status 101.[0m
+[1;31mELF file is missing or has changed, the build folder was probably modified.[0m
+--- ERROR: ClearCommError failed (PermissionError(13, 'Access is denied.', None, 5))
+--- Waiting for the device to reconnect...........................................................................................................................................................................................................................................................................................................................................................................................................................................................................
