@@ -13,8 +13,13 @@
 #include "OledDisplay.hpp"
 
 namespace app {
+
+// Owns the OLED screen. Button events change the UI state and call
+// AppNav / AppAudio. Audio events update the Play/Pause label.
+// Works without the OLED: the controls still run and log to the serial monitor.
 class AppUi {
 public:
+  // Call after the button, audio, and nav objects are initialized
   void init(AppButton *button, AppAudio *audio, AppNav *nav) {
     m_button = button;
     m_audio = audio;
