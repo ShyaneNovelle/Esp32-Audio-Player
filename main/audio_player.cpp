@@ -35,7 +35,7 @@ extern "C" void app_main(void) {
   if (!m_app_nav.init()) {
     return;
   }
-  ESP_LOGI(TAG, "Animals loaded: %d", m_app_nav.count());
+  ESP_LOGI(TAG, "Sounds loaded: %d", m_app_nav.count());
 
   m_app_btn.init();
   m_app_audio.init();
