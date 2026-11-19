@@ -1,0 +1,10 @@
+build/
+sdkconfig
+sdkconfig.old
+.venv/
+.pio/
+.vscode/
+.clangd
+dependencies.lock
+managed_components/
+tools/*.jpg

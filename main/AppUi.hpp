@@ -13,13 +13,8 @@
 #include "OledDisplay.hpp"
 
 namespace app {
-
-// Owns the OLED screen. Button events change the UI state and call
-// AppNav / AppAudio. Audio events update the Play/Pause label.
-// Works without the OLED: the controls still run and log to the serial monitor.
 class AppUi {
 public:
-  // Call after the button, audio, and nav objects are initialized
   void init(AppButton *button, AppAudio *audio, AppNav *nav) {
     m_button = button;
     m_audio = audio;
@@ -117,6 +112,9 @@ private:
   bool m_playing = false;
   bool m_dirty = true;
   bool m_pressed[CTL_COUNT] = {};
+  uint8_t m_image[128] = {};      // current 32x32 picture, 1 bit per pixel
+  bool m_has_image = false;       // false when the picture file is missing
+  int m_img_pos = -1;             // which track m_image currently holds
 
   // ---- Drawing helpers ----
   static const uint8_t *glyphFor(char c) {
@@ -173,6 +171,30 @@ private:
     drawCentered(x, y, w, h, label, 1, !active);
   }
 
+  // Reads the 128-byte picture for a track from the storage partition
+  bool loadImage(const std::string &name) {
+    if (name.empty()) return false;
+    FILE *f = fopen(("/spiffs/" + name).c_str(), "rb");
+    if (f == nullptr) {
+      ESP_LOGW(TAG, "Picture not found: %s", name.c_str());
+      return false;
+    }
+    size_t n = fread(m_image, 1, sizeof(m_image), f);
+    fclose(f);
+    return n == sizeof(m_image);
+  }
+
+  // Draws a 32x32 picture. Each row is 4 bytes, most significant bit on the left.
+  // A set bit is a lit pixel.
+  void drawBitmap32(int x, int y, const uint8_t *bmp) {
+    for (int row = 0; row < 32; row++) {
+      for (int col = 0; col < 32; col++) {
+        bool on = (bmp[row * 4 + col / 8] & (0x80 >> (col % 8))) != 0;
+        m_oled.setPixel(x + col, y + row, on);
+      }
+    }
+  }
+
   // ---- Screen layout (128x64) ----
   void drawTopRow() {
     const int bx = 20, by = 1, bw = 88, bh = 10;
@@ -195,9 +217,13 @@ private:
   }
 
   void drawMiddle() {
-    // Image placeholder until the 32x32 pictures are loaded
-    drawFrame(0, 16, 32, 32, true);
-    drawCentered(0, 16, 32, 32, "?", 2, true);
+    if (m_has_image) {
+      drawBitmap32(0, 16, m_image);
+    } else {
+      // Placeholder when the picture file is missing
+      drawFrame(0, 16, 32, 32, true);
+      drawCentered(0, 16, 32, 32, "?", 2, true);
+    }
 
     // Short names use the large font; longer names use the small font so they fit
     const char *name = m_nav->getCurrent().music.c_str();
@@ -216,6 +242,11 @@ private:
   }
 
   void render() {
+    // Reload the picture only when the track changed
+    if (m_img_pos != m_nav->position()) {
+      m_img_pos = m_nav->position();
+      m_has_image = loadImage(m_nav->getCurrent().image);
+    }
     m_oled.clear(false);
     drawTopRow();
     drawMiddle();
