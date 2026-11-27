@@ -1,6 +1,5 @@
 #pragma once
 #include <atomic>
-#include <cstdlib>
 #include <string>
 #include "driver/uart.h"
 #include "esp_err.h"
@@ -8,6 +7,7 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
 #include "freertos/task.h"
+#include "PlayerLogic.hpp"
 
 namespace app {
 
@@ -22,7 +22,7 @@ public:
   // true:  control a DFPlayer Mini over UART2 (needs the SD card)
   static constexpr bool USE_DFPLAYER = true;
 
-  // true: print every 10-byte frame received from the DFPlayer (debugging)
+  // true: print every valid 10-byte frame received from the DFPlayer (debugging)
   static constexpr bool LOG_FRAMES = false;
 
   // Creates the event queue and starts the backend task
@@ -47,14 +47,14 @@ public:
   }
 
   uint8_t volumeUp() {
-    if (m_vol < 100) m_vol += 10;
+    m_vol = logic::volumeUp(m_vol);
     ESP_LOGI(TAG, "Volume: %d", m_vol);
     applyVolume();
     return m_vol;
   }
 
   uint8_t volumeDown() {
-    if (m_vol > 0) m_vol -= 10;
+    m_vol = logic::volumeDown(m_vol);
     ESP_LOGI(TAG, "Volume: %d", m_vol);
     applyVolume();
     return m_vol;
@@ -65,36 +65,34 @@ public:
 
   // Plays, pauses, or resumes. filename is from info.json, such as "0001.mp3".
   void togglePlay(const std::string &filename) {
-    State s = m_state.load();
-
-    if (s == State::PLAYING) {
-      backendPause();
-      m_state = State::PAUSED;
-      ESP_LOGI(TAG, "Pause");
-      sendEvent(eAudioEvent::STOPPED);
-      return;
+    switch (logic::playAction(m_state.load(), filename == m_loaded)) {
+      case logic::PlayAction::PAUSE:
+        backendPause();
+        m_state = State::PAUSED;
+        ESP_LOGI(TAG, "Pause");
+        sendEvent(eAudioEvent::STOPPED);
+        break;
+      case logic::PlayAction::RESUME:
+        backendResume();
+        m_state = State::PLAYING;
+        ESP_LOGI(TAG, "Resume");
+        sendEvent(eAudioEvent::PLAYING);
+        break;
+      case logic::PlayAction::START:
+        // Idle, or paused on a different file: start the selected file from the beginning
+        if (!backendPlay(filename)) {
+          break;
+        }
+        m_loaded = filename;
+        m_elapsed_ms = 0;
+        m_state = State::PLAYING;
+        sendEvent(eAudioEvent::PLAYING);
+        break;
     }
-
-    if (s == State::PAUSED && filename == m_loaded) {
-      backendResume();
-      m_state = State::PLAYING;
-      ESP_LOGI(TAG, "Resume");
-      sendEvent(eAudioEvent::PLAYING);
-      return;
-    }
-
-    // Idle, or paused on a different file: start the selected file from the beginning
-    if (!backendPlay(filename)) {
-      return;
-    }
-    m_loaded = filename;
-    m_elapsed_ms = 0;
-    m_state = State::PLAYING;
-    sendEvent(eAudioEvent::PLAYING);
   }
 
 private:
-  enum class State { IDLE, PLAYING, PAUSED };
+  using State = logic::PlayState;  // IDLE, PLAYING, PAUSED from PlayerLogic.hpp
 
   static constexpr const char *TAG = "AppAudio";
   static constexpr uart_port_t UART_PORT = UART_NUM_2;
@@ -114,12 +112,12 @@ private:
 
   // ---- Backend: the only code that talks to the audio hardware ----
 
-  bool backendPlay(const std::string &file) {
+  static bool backendPlay(const std::string &file) {
     if (!USE_DFPLAYER) {
       ESP_LOGI(TAG, "Playing %s (simulated, %u ms)", file.c_str(), (unsigned)SIMULATED_MS);
       return true;
     }
-    uint16_t track = static_cast<uint16_t>(std::atoi(file.c_str()));
+    uint16_t track = static_cast<uint16_t>(logic::trackNumber(file.c_str()));
     if (track == 0) {
       ESP_LOGE(TAG, "'%s' has no track number. Use names like 0001.mp3", file.c_str());
       return false;
@@ -129,28 +127,27 @@ private:
     return true;
   }
 
-  void backendPause() {
+  static void backendPause() {
     if (USE_DFPLAYER) sendCommand(0x0E, 0);
   }
 
-  void backendResume() {
+  static void backendResume() {
     if (USE_DFPLAYER) sendCommand(0x0D, 0);
   }
 
-  void backendSetVolume(uint8_t level) {
+  static void backendSetVolume(uint8_t level) {
     if (USE_DFPLAYER) sendCommand(0x06, level);
   }
 
-  // The DFPlayer takes 0 to 30, so our 0 to 100 scale is mapped onto that range.
-  // It has no mute command, so mute is sent as volume 0.
+  // The DFPlayer takes 0 to 30 (logic::dfpVolume). It has no mute command,
+  // so mute is sent as volume 0.
   void applyVolume() {
-    uint8_t dfp = m_muted ? 0 : static_cast<uint8_t>((m_vol * 30 + 50) / 100);
-    backendSetVolume(dfp);
+    backendSetVolume(m_muted ? 0 : logic::dfpVolume(m_vol));
   }
 
   // Sends a 10-byte command: start, version, length, command, feedback,
   // parameter (2 bytes), checksum (2 bytes), end.
-  void sendCommand(uint8_t cmd, uint16_t param) {
+  static void sendCommand(uint8_t cmd, uint16_t param) {
     uint8_t f[10] = {0x7E, 0xFF, 0x06, cmd, 0x00,
                      static_cast<uint8_t>(param >> 8),
                      static_cast<uint8_t>(param & 0xFF),
@@ -181,34 +178,44 @@ private:
     applyVolume();
   }
 
-  // Reads 10-byte frames from the DFPlayer and handles the ones we care about
+  // DFPlayer checksum: 0 minus the sum of bytes 1 to 6, split into two bytes
+  static bool checksumOk(const uint8_t *f) {
+    uint16_t sum = 0;
+    for (int i = 1; i <= 6; i++) {
+      sum += f[i];
+    }
+    uint16_t chk = static_cast<uint16_t>(0 - sum);
+    return f[7] == (chk >> 8) && f[8] == (chk & 0xFF);
+  }
+
+  // Keeps the last 10 bytes in a sliding window. A frame is handled only when
+  // it starts with 0x7E, ends with 0xEF, and passes the checksum. Corrupted
+  // bytes are dropped, and the window re-aligns on the next valid frame.
   static void dfpRxTask(void *param) {
     AppAudio *self = static_cast<AppAudio *>(param);
-    uint8_t frame[10];
-    int n = 0;
+    uint8_t win[10] = {};
     while (true) {
       uint8_t b;
       if (uart_read_bytes(UART_PORT, &b, 1, pdMS_TO_TICKS(100)) != 1) {
         continue;
       }
-      if (n == 0) {
-        if (b == 0x7E) frame[n++] = b;  // wait for the start byte
-        continue;
+      for (int i = 0; i < 9; i++) {
+        win[i] = win[i + 1];  // drop the oldest byte
       }
-      frame[n++] = b;
-      if (n == 10) {
-        n = 0;
+      win[9] = b;
+      if (win[0] == 0x7E && win[9] == 0xEF && checksumOk(win)) {
         if (LOG_FRAMES) {
-          ESP_LOG_BUFFER_HEX(TAG, frame, sizeof(frame));
+          ESP_LOG_BUFFER_HEX(TAG, win, sizeof(win));
         }
-        if (frame[9] == 0xEF) {
-          self->handleDfpFrame(frame);
+        self->handleDfpFrame(win);
+        for (int i = 0; i < 10; i++) {
+          win[i] = 0;  // clear so the same frame is not handled twice
         }
       }
     }
   }
 
-    void handleDfpFrame(const uint8_t *f) {
+  void handleDfpFrame(const uint8_t *f) {
     switch (f[3]) {
       case 0x3D:  // the current file finished
         if (m_state.load() == State::PLAYING) {

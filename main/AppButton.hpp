@@ -42,10 +42,10 @@ private:
   static constexpr uint32_t DOUBLE_CLICK_MS = 350;
 
   struct Pin {
-    gpio_num_t gpio;
-    bool stable;         // debounced state, true while pressed
-    bool last;           // last raw reading
-    uint32_t changedMs;  // when the raw reading last changed
+    gpio_num_t gpio = GPIO_NUM_NC;
+    bool stable = false;         // debounced state, true while pressed
+    bool last = false;           // last raw reading
+    uint32_t changedMs = 0;      // when the raw reading last changed
   };
 
   Pin m_left{LEFT_PIN, false, false, 0};
