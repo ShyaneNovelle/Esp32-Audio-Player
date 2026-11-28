@@ -3,7 +3,9 @@
 An offline MP3 music player built on the ESP32-WROOM-32. Songs are stored on a microSD card and decoded by a DFPlayer Mini module. A 128 × 64 OLED display shows the current track title and picture, and three push buttons control playback, navigation, volume, and mute. The firmware is written in C++ using ESP-IDF and FreeRTOS.
 
 **Course:** BCA152 – Microcontrollers
+
 **Institution:** Mindanao State University – Iligan Institute of Technology, College of Computer Studies
+
 **Repository:** https://github.com/ShyaneNovelle/Esp32_Audio_Player
 
 
