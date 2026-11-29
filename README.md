@@ -335,11 +335,12 @@ cd C:\Users\USER\Documents\audio_player
 cppcheck --enable=warning,style,performance,portability --std=c++17 --suppress=missingIncludeSystem --suppress=*:*json.hpp main 2> docs\cppcheck_report.txt
 ```
 
-**Result:** [N] findings in the application source. The third-party `json.hpp` library is excluded from the analysis. Each finding and its resolution is listed below.
+**Result:** 2 findings in the application source, both style suggestions. Neither is a defect. The third-party `json.hpp` library is excluded from the analysis.
 
 | Finding | File / Line | Cause | Resolution |
 |---|---|---|---|
-| [Warning ID and message] | [file:line] | [Why the tool flagged it] | [How it was fixed, or why it is safe] |
+| Consider `std::any_of` instead of a raw loop (`useStlAlgorithm`) | `main/OledDisplay.hpp:60` | The init loop sends each command and stops at the first failed write. | Explained, not changed. The loop is correct and easy to read. |
+| Consider `std::find_if` instead of a raw loop (`useStlAlgorithm`) | `main/AppUi.hpp:127` | `glyphFor()` searches the font table for a matching character. | Explained, not changed. The loop is short and returns the first match. |
 
 The full report is saved in `docs/cppcheck_report.txt`.
 
