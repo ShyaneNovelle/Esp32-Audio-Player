@@ -285,7 +285,7 @@ If the OLED is not connected, the firmware logs a warning and continues to run w
 
 ### Video
 
-[Demonstration video](VIDEO_LINK)
+[Demonstration video] (https://youtu.be/3W8SO1fT_Y4)
 
 ## 13. Unit Testing
 
