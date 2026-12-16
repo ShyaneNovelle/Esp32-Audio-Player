@@ -1,5 +1,12 @@
 # ESP32 Audio Player
 
+[![ESP-IDF](https://img.shields.io/badge/ESP--IDF-v5.x-blue?logo=espressif&logoColor=white)](https://docs.espressif.com/projects/esp-idf/)
+[![C++](https://img.shields.io/badge/Language-C%2B%2B-00599C?logo=cplusplus&logoColor=white)](https://isocpp.org/)
+[![FreeRTOS](https://img.shields.io/badge/RTOS-FreeRTOS-orange)](https://www.freertos.org/)
+[![Platform](https://img.shields.io/badge/Hardware-ESP32--WROOM--32-red?logo=espressif&logoColor=white)](https://www.espressif.com/)
+[![Course](https://img.shields.io/badge/Course-BCA152%20Microcontrollers-green)]()
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/ShyaneNovelle/Esp32_Audio_Player/pulls)
+
 An offline MP3 music player built on the ESP32-WROOM-32. Songs are stored on a microSD card and decoded by a DFPlayer Mini module. A 128 × 64 OLED display shows the current track title and picture, and three push buttons control playback, navigation, volume, and mute. The firmware is written in C++ using ESP-IDF and FreeRTOS.
 
 **Course:** BCA152 – Microcontrollers
@@ -8,6 +15,17 @@ An offline MP3 music player built on the ESP32-WROOM-32. Songs are stored on a m
 
 **Repository:** https://github.com/ShyaneNovelle/Esp32_Audio_Player
 
+## Table of Contents
+
+- [1. Project Overview](#1-project-overview)
+- [2. Features](#2-features)
+- [3. Learning Objectives](#3-learning-objectives)
+- [4. System Architecture](#4-system-architecture)
+- [5. FreeRTOS Architecture](#5-freertos-architecture)
+- [6. Hardware](#6-hardware)
+- [7. Pin Configuration](#7-pin-configuration)
+- [8. Task Design](#8-task-design)
+- [9. Priority Justification](#9-priority-justification)
 
 ## 1. Project Overview
 
