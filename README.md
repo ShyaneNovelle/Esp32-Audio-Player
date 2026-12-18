@@ -7,13 +7,20 @@
 [![Course](https://img.shields.io/badge/Course-BCA152%20Microcontrollers-green)]()
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/ShyaneNovelle/Esp32_Audio_Player/pulls)
 
+**Authors:**  
+Shyane Novelle R. Canayan  
+Miche Louie B. Acompañado  
+Emmery Mendoza  
+
+**Program:** BS Computer Applications — Mindanao State University – Iligan Institute of Technology (MSU-IIT)  
+**Course:** BCA152 – Microcontrollers  
+**Instructor:** Asst. Prof. Paul Rodolf P. Castor, M.Sc.
+
+---
+
 An offline MP3 music player built on the ESP32-WROOM-32. Songs are stored on a microSD card and decoded by a DFPlayer Mini module. A 128 × 64 OLED display shows the current track title and picture, and three push buttons control playback, navigation, volume, and mute. The firmware is written in C++ using ESP-IDF and FreeRTOS.
 
-**Course:** BCA152 – Microcontrollers
-
-**Institution:** Mindanao State University – Iligan Institute of Technology, College of Computer Studies
-
-**Repository:** https://github.com/ShyaneNovelle/Esp32_Audio_Player
+---
 
 ## Table of Contents
 
