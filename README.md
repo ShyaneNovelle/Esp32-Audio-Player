@@ -1,3 +1,5 @@
+<div align="center">
+
 # ESP32 Audio Player
 
 [![ESP-IDF](https://img.shields.io/badge/ESP--IDF-v5.x-blue?logo=espressif&logoColor=white)](https://docs.espressif.com/projects/esp-idf/)
@@ -6,6 +8,9 @@
 [![Platform](https://img.shields.io/badge/Hardware-ESP32--WROOM--32-red?logo=espressif&logoColor=white)](https://www.espressif.com/)
 [![Course](https://img.shields.io/badge/Course-BCA152%20Microcontrollers-green)]()
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/ShyaneNovelle/Esp32_Audio_Player/pulls)
+
+</div>
+
 
 **Authors:**  
 Shyane Novelle R. Canayan  
